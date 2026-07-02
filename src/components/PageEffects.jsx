@@ -4,40 +4,84 @@ import { Helmet } from "react-helmet-async";
 
 const SITE_NAME = "Mow & My";
 const SITE_DESCRIPTION =
-  "Mow & My à Pornic : restaurant fait maison, coffee shop cosy, coworking et ateliers créatifs dans un lieu chaleureux et convivial.";
+  "Mow & My à Pornic : restaurant healthy, coffee shop cosy, coworking calme et ateliers créatifs dans un lieu chaleureux, local et convivial.";
 const SITE_IMAGE = "/logo.jpg";
 
 const SEO_BY_PATH = {
   "/": {
     title: "Mow & My — Restaurant, Coffee Shop & Coworking à Pornic",
     description:
-      "Découvrez Mow & My à Pornic : un lieu chaleureux avec restaurant fait maison, coffee shop cosy, coworking et ateliers créatifs.",
+      "Découvrez Mow & My à Pornic : un lieu doux et chaleureux avec restaurant healthy, coffee shop cosy, coworking calme et ateliers créatifs.",
     noindex: true,
+    keywords: [
+      "Mow & My",
+      "Pornic",
+      "restaurant healthy",
+      "coffee shop cosy",
+      "coworking calme",
+    ],
   },
   "/home": {
-    title: "Mow & My à Pornic | Restaurant, Coffee Shop & Coworking",
+    title:
+      "Mow & My à Pornic | Restaurant healthy, coffee shop cosy & coworking",
     description:
-      "Mow & My à Pornic : restaurant healthy, coffee shop cosy, espace coworking et ateliers créatifs dans un lieu convivial.",
+      "Mow & My à Pornic : restaurant healthy avec produits locaux, coffee shop cosy, espace coworking calme et ateliers créatifs dans un lieu doux.",
+    keywords: [
+      "restaurant healthy Pornic",
+      "coffee shop cosy Pornic",
+      "coworking calme Pornic",
+      "produits locaux",
+      "sans gluten",
+    ],
   },
   "/restaurant": {
-    title: "Restaurant à Pornic — Mow & My",
+    title:
+      "Restaurant healthy à Pornic — produits locaux et options sans gluten",
     description:
-      "Découvrez le restaurant Mow & My à Pornic : cuisine maison, produits locaux et de saison, brunch généreux le dimanche.",
+      "Découvrez le restaurant Mow & My à Pornic : cuisine maison, produits locaux et de saison, options sans gluten et brunch généreux le dimanche.",
+    keywords: [
+      "restaurant Pornic",
+      "cuisine maison",
+      "produits locaux",
+      "sans gluten",
+      "brunch",
+    ],
   },
   "/coffee": {
-    title: "Coffee Shop à Pornic — Mow & My",
+    title: "Coffee Shop cosy à Pornic — boissons chaudes et pâtisseries maison",
     description:
-      "Installez-vous au coffee shop Mow & My à Pornic : boissons chaudes, pâtisseries maison et ambiance cosy.",
+      "Installez-vous au coffee shop Mow & My à Pornic : boissons chaudes, pâtisseries maison, options sans gluten selon les recettes et ambiance cosy.",
+    keywords: [
+      "coffee shop Pornic",
+      "boissons chaudes",
+      "pâtisseries maison",
+      "ambiance cosy",
+      "sans gluten",
+    ],
   },
   "/coworking": {
-    title: "Coworking à Pornic — Mow & My",
+    title: "Coworking calme à Pornic — espace de travail doux et inspirant",
     description:
-      "Travaillez dans un espace de coworking calme à Pornic avec WiFi, boisson chaude incluse et ambiance inspirante.",
+      "Travaillez dans un espace de coworking calme à Pornic avec WiFi, boisson chaude incluse, ambiance douce et cadre inspirant.",
+    keywords: [
+      "coworking Pornic",
+      "espace calme",
+      "WiFi",
+      "travail serein",
+      "ambiance douce",
+    ],
   },
   "/ateliers": {
-    title: "Ateliers créatifs à Pornic — Mow & My",
+    title: "Ateliers créatifs et bien-être à Pornic — Mow & My",
     description:
-      "Retrouvez les ateliers Mow & My à Pornic : cuisine, bien-être et moments de partage dans une ambiance conviviale.",
+      "Retrouvez les ateliers Mow & My à Pornic : cuisine, bien-être et moments de partage dans une ambiance conviviale et apaisante.",
+    keywords: [
+      "ateliers Pornic",
+      "bien-être",
+      "cuisine",
+      "partage",
+      "créativité",
+    ],
   },
   "/mentions-legales": {
     title: "Mentions légales — Mow & My",
@@ -84,6 +128,18 @@ export default function PageEffects() {
     <Helmet>
       <title>{seo.title}</title>
       <meta name="description" content={seo.description || SITE_DESCRIPTION} />
+      <meta
+        name="keywords"
+        content={(
+          seo.keywords || [
+            "Mow & My",
+            "Pornic",
+            "restaurant healthy",
+            "coffee shop cosy",
+            "coworking calme",
+          ]
+        ).join(", ")}
+      />
       <meta name="robots" content={robots} />
       <link rel="canonical" href={canonicalUrl} />
 
@@ -114,6 +170,9 @@ export default function PageEffects() {
             description: SITE_DESCRIPTION,
             url: canonicalUrl,
             image: imageUrl,
+            priceRange: "€€",
+            servesCuisine: ["Cuisine maison", "Healthy", "Produits locaux"],
+            areaServed: "Pornic",
             telephone: "+33 9 84 67 40 99",
             address: {
               "@type": "PostalAddress",

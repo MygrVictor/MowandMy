@@ -23,9 +23,10 @@ export default function CoffeeShop() {
                 lattes créatifs.
               </p>
               <p className="text-lg text-[#6b6b6b] leading-relaxed mb-8">
-                Accompagnez le tout de nos pâtisseries maison, adaptées à tous
-                les régimes alimentaires. Et pour prolonger le plaisir,
-                amusez-vous avec nos jeux de société !
+                Accompagnez le tout de nos pâtisseries maison, avec des options
+                adaptées à différents régimes, dont du sans gluten selon les
+                recettes. Et pour prolonger le plaisir, amusez-vous avec nos
+                jeux de société !
               </p>
             </div>
 
@@ -92,7 +93,7 @@ export default function CoffeeShop() {
               <p className="text-[#6b6b6b] leading-relaxed">
                 Cafés de spécialité, thés raffinés, chocolats chauds onctueux et
                 lattes créatifs. Chaque boisson est préparée avec soin pour vous
-                offrir un moment de réconfort.
+                offrir un moment de réconfort dans une ambiance douce et cosy.
               </p>
             </ScrollReveal>
 
@@ -121,9 +122,8 @@ export default function CoffeeShop() {
                 Pâtisseries maison
               </h3>
               <p className="text-[#6b6b6b] leading-relaxed">
-                Gourmandises faites maison pour tous les régimes alimentaires :
-                sans gluten, vegan, sans lactose... Il y en a pour tous les
-                goûts !
+                Gourmandises faites maison pour tous les goûts, avec des options
+                sans gluten et d'autres recettes adaptées selon les arrivages.
               </p>
             </ScrollReveal>
 

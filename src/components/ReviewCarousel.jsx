@@ -1,74 +1,10 @@
 import { useState, useEffect } from "react";
-
-function normalizeAvis(item, index) {
-  if (!item || typeof item !== "object") return null;
-
-  const nom = typeof item.nom === "string" ? item.nom.trim() : "";
-  const texte = typeof item.texte === "string" ? item.texte.trim() : "";
-  const note = Number(item.note);
-
-  if (!nom || !texte || Number.isNaN(note)) return null;
-
-  return {
-    id: item.id || `avis-${index}`,
-    nom,
-    texte,
-    note: Math.max(1, Math.min(5, Math.round(note))),
-    date: item.date || null,
-  };
-}
-
-function getLatestThree(list) {
-  const normalized = (Array.isArray(list) ? list : [])
-    .map(normalizeAvis)
-    .filter(Boolean);
-
-  return normalized
-    .sort((a, b) => {
-      const aTime = a.date ? Date.parse(a.date) : Number.NEGATIVE_INFINITY;
-      const bTime = b.date ? Date.parse(b.date) : Number.NEGATIVE_INFINITY;
-      return bTime - aTime;
-    })
-    .slice(0, 3);
-}
-
-function loadAvisFromStorage() {
-  const rawAvis = localStorage.getItem("avis");
-  if (!rawAvis) return [];
-
-  try {
-    return getLatestThree(JSON.parse(rawAvis));
-  } catch {
-    return [];
-  }
-}
+import useSharedContent from "../hooks/useSharedContent";
 
 export default function ReviewCarousel() {
-  const [avis, setAvis] = useState(loadAvisFromStorage);
+  const [avis] = useSharedContent("avis", []);
   const [currentAvis, setCurrentAvis] = useState(0);
   const safeCurrentAvis = avis.length ? currentAvis % avis.length : 0;
-
-  useEffect(() => {
-    if (avis.length) return undefined;
-
-    let cancelled = false;
-
-    fetch("/avis.json", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (cancelled || !data) return;
-        const latestThree = getLatestThree(data);
-        setAvis(latestThree);
-        localStorage.setItem("avis", JSON.stringify(latestThree));
-      })
-      .catch(() => {
-        // fallback silencieux si le fichier seed n'est pas disponible
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [avis.length]);
 
   useEffect(() => {
     if (avis.length <= 1) return undefined;

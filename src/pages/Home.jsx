@@ -2,16 +2,13 @@ import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import ReviewCarousel from "../components/ReviewCarousel";
 import { Link } from "react-router-dom";
-import { useState } from "react";
 import ScrollReveal from "../components/ScrollReveal";
 import ReservationCTA from "../components/ReservationCTA";
 import { InstagramIcon, FacebookIcon, ArrowIcon } from "../components/Icons";
+import useSharedContent from "../hooks/useSharedContent";
 
 export default function Home() {
-  const [hours] = useState(() => {
-    const rawHours = localStorage.getItem("openingHours");
-    return rawHours ? JSON.parse(rawHours) : null;
-  });
+  const [hours] = useSharedContent("openingHours", {});
 
   return (
     <div className="min-h-screen bg-[#faf8f4]">
@@ -26,8 +23,15 @@ export default function Home() {
                 Bienvenue chez
               </p>
               <h1 className="text-[#BD6525] mb-6">Mow & My</h1>
+              <p className="text-lg text-[#6b6b6b] leading-relaxed mb-4">
+                Un lieu doux à Pornic où se mêlent cuisine maison, produits
+                locaux et de saison, coffee shop cosy et espace de coworking
+                calme.
+              </p>
               <p className="text-lg text-[#6b6b6b] leading-relaxed mb-8">
-                un lieu où se mêlent originalité, créativité et convivialité.
+                Ici, on vient pour bien manger, travailler sereinement et
+                profiter d'une ambiance chaleureuse, avec des options adaptées à
+                différents régimes, dont du sans gluten selon les recettes.
               </p>
             </div>
 
@@ -73,9 +77,10 @@ export default function Home() {
               </span>
               <h3 className="text-[#85875C] text-3xl mb-4">Restaurant</h3>
               <p className="text-[#6b6b6b] leading-relaxed mb-6">
-                Une cuisine fait maison avec des produits locaux et de saison.
+                Une cuisine faite maison avec des produits locaux et de saison.
                 Du brunch gourmand au déjeuner sain, chaque plat est préparé
-                avec passion et créativité.
+                avec passion, avec des options végétariennes et sans gluten
+                selon les recettes.
               </p>
               <Link
                 to="/restaurant"
@@ -141,12 +146,12 @@ export default function Home() {
               </span>
               <h3 className="text-[#bb6f58] text-3xl mb-4">Coworking</h3>
               <p className="text-[#6b6b6b] leading-relaxed mb-3">
-                Un espace calme et inspirant pour travailler, créer ou
+                Un espace calme, lumineux et inspirant pour travailler, créer ou
                 simplement vous poser.
               </p>
               <ul className="list-disc pl-5 text-[#6b6b6b] space-y-1 mb-6">
                 <li>WiFi haut débit</li>
-                <li> une Boisson chaude incluse</li>
+                <li>Une boisson chaude incluse</li>
                 <li>Ambiance propice à la concentration</li>
               </ul>
               <Link
@@ -181,7 +186,7 @@ export default function Home() {
               <p className="text-[#6b6b6b] leading-relaxed mb-6">
                 Des ateliers de discussion et de création pour tous. Cuisine,
                 art, bien-être... Un moment de partage et d'apprentissage dans
-                une ambiance conviviale.
+                une ambiance conviviale et apaisante.
               </p>
               <Link
                 to="/ateliers"

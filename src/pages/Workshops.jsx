@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import { PhoneIcon } from "../components/Icons";
+import useSharedContent from "../hooks/useSharedContent";
 
 const DEFAULT_RESERVATION_DISPLAY = "09 84 67 40 99";
 
@@ -49,14 +50,7 @@ function getCalendarCells(monthDate) {
 }
 
 export default function Workshops() {
-  const [workshops] = useState(() => {
-    const raw = localStorage.getItem("workshops");
-    try {
-      return raw ? JSON.parse(raw) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [workshops] = useSharedContent("workshops", []);
 
   const sortedWorkshops = useMemo(
     () => [...workshops].sort((a, b) => new Date(a.date) - new Date(b.date)),
@@ -172,8 +166,8 @@ export default function Workshops() {
               Ateliers Mow & My
             </h1>
             <p className="text-lg text-white/90 leading-relaxed max-w-2xl mx-auto">
-              Découvrez nos ateliers créatifs : bien-être et moments de partage
-              dans une ambiance chaleureuse.
+              Découvrez nos ateliers créatifs : cuisine, bien-être et moments de
+              partage dans une ambiance chaleureuse, douce et apaisante.
             </p>
           </div>
         </div>
@@ -188,7 +182,7 @@ export default function Workshops() {
             <h2 className="text-[#cd9a18] mb-3">Prochains ateliers</h2>
             <p className="text-[#6b6b6b] max-w-2xl mx-auto">
               Cliquez sur une date du calendrier pour ouvrir la fiche atelier
-              avec son descriptif et le numéro de réservation.
+              avec son descriptif, son ambiance et le numéro de réservation.
             </p>
           </div>
 

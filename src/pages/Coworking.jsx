@@ -56,13 +56,14 @@ export default function Coworking() {
               </p>
               <h1 className="text-[#A14D3A] mb-6">Coworking</h1>
               <p className="text-lg text-[#6b6b6b] leading-relaxed mb-6">
-                Un espace calme et inspirant pour travailler, créer ou
+                Un espace calme, lumineux et inspirant pour travailler, créer ou
                 simplement vous poser. Profitez d'un cadre chaleureux loin de
                 l'agitation.
               </p>
               <p className="text-lg text-[#6b6b6b] leading-relaxed">
                 Tout ce qui est inclus est détaillé juste en dessous, pour vous
-                aider à choisir la formule qui vous convient.
+                aider à choisir la formule qui vous convient dans un cadre
+                propice à la concentration.
               </p>
             </div>
 

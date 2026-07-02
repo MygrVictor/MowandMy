@@ -1,10 +1,10 @@
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import ReviewCarousel from "../components/ReviewCarousel";
-import { useState } from "react";
 import ReservationCTA from "../components/ReservationCTA";
 import { DEFAULT_MENU, DEFAULT_BRUNCH } from "../data/defaults";
 import ScrollReveal from "../components/ScrollReveal";
+import useSharedContent from "../hooks/useSharedContent";
 
 const RESTO_BANDEAU_PHOTOS = [
   "/vos_photos1.jpg",
@@ -16,18 +16,9 @@ const RESTO_BANDEAU_PHOTOS = [
 ];
 
 export default function Restaurant() {
-  const [hours] = useState(() => {
-    const rawHours = localStorage.getItem("openingHours");
-    return rawHours ? JSON.parse(rawHours) : null;
-  });
-  const [menu] = useState(() => {
-    const savedMenu = localStorage.getItem("restaurantMenu");
-    return savedMenu ? JSON.parse(savedMenu) : DEFAULT_MENU;
-  });
-  const [brunch] = useState(() => {
-    const savedBrunch = localStorage.getItem("restaurantBrunch");
-    return savedBrunch ? JSON.parse(savedBrunch) : DEFAULT_BRUNCH;
-  });
+  const [hours] = useSharedContent("openingHours", {});
+  const [menu] = useSharedContent("restaurantMenu", DEFAULT_MENU);
+  const [brunch] = useSharedContent("restaurantBrunch", DEFAULT_BRUNCH);
 
   function getBrunchCategory(item) {
     if (item.category === "sucre" || item.category === "sale") {
@@ -81,7 +72,8 @@ export default function Restaurant() {
               <p className="text-lg text-[#6b6b6b] leading-relaxed mb-6">
                 Une cuisine healthy et gourmande, élaborée chaque jour avec des
                 produits locaux et de saison. Du petit-déjeuner au déjeuner,
-                savourez des plats faits maison avec amour.
+                savourez des plats faits maison avec amour et des options sans
+                gluten selon les recettes.
               </p>
               <p className="text-lg text-[#6b6b6b] leading-relaxed">
                 Le dimanche, retrouvez notre brunch généreux pour un moment de
@@ -197,6 +189,9 @@ export default function Restaurant() {
               <div className="flex justify-center gap-2 mt-4">
                 <span className="text-xs bg-[#85875C]/20 text-[#57593b] px-3 py-1 rounded-full">
                   🌱 Options végétariennes
+                </span>
+                <span className="text-xs bg-[#85875C]/20 text-[#57593b] px-3 py-1 rounded-full">
+                  🌾 Options sans gluten selon les recettes
                 </span>
                 <span className="text-xs bg-[#85875C]/20 text-[#57593b] px-3 py-1 rounded-full">
                   🥜 Allergènes sur demande

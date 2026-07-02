@@ -10,18 +10,6 @@ function normalizeReview(item) {
   };
 }
 
-function loadSeedAvis() {
-  const raw = localStorage.getItem("avis");
-  if (raw) {
-    try {
-      return JSON.parse(raw);
-    } catch {
-      return [];
-    }
-  }
-  return [];
-}
-
 export default function ReviewEditor({ avis, setAvis }) {
   const [newReview, setNewReview] = useState({
     nom: "",
@@ -42,14 +30,8 @@ export default function ReviewEditor({ avis, setAvis }) {
         if (cancelled || !Array.isArray(data)) return;
         const next = data.map(normalizeReview);
         setAvis(next);
-        localStorage.setItem("avis", JSON.stringify(next));
       })
-      .catch(() => {
-        const saved = loadSeedAvis();
-        if (!cancelled && saved.length) {
-          setAvis(saved);
-        }
-      });
+      .catch(() => {});
 
     return () => {
       cancelled = true;
@@ -58,7 +40,6 @@ export default function ReviewEditor({ avis, setAvis }) {
 
   function persist(next) {
     setAvis(next);
-    localStorage.setItem("avis", JSON.stringify(next));
   }
 
   function resetForm() {

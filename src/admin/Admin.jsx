@@ -4,12 +4,12 @@ import WorkshopForm from "./WorkshopForm";
 import MenuEditor from "./MenuEditor";
 import ReviewEditor from "./ReviewEditor";
 import { DEFAULT_MENU, DEFAULT_BRUNCH } from "../data/defaults";
+import useSharedContent from "../hooks/useSharedContent";
 
 function HoursEditor({ hours, setHours }) {
   function updateDay(day, value) {
     const next = { ...hours, [day]: value };
     setHours(next);
-    localStorage.setItem("openingHours", JSON.stringify(next));
   }
 
   const days = [
@@ -49,26 +49,14 @@ export default function Admin() {
     () => sessionStorage.getItem("admin-auth") === "true",
   );
   const [password, setPassword] = useState("");
-  const [workshops, setWorkshops] = useState(() => {
-    const raw = localStorage.getItem("workshops");
-    return raw ? JSON.parse(raw) : [];
-  });
-  const [hours, setHours] = useState(() => {
-    const h = localStorage.getItem("openingHours");
-    return h ? JSON.parse(h) : {};
-  });
-  const [menu, setMenu] = useState(() => {
-    const savedMenu = localStorage.getItem("restaurantMenu");
-    return savedMenu ? JSON.parse(savedMenu) : DEFAULT_MENU;
-  });
-  const [brunch, setBrunch] = useState(() => {
-    const savedBrunch = localStorage.getItem("restaurantBrunch");
-    return savedBrunch ? JSON.parse(savedBrunch) : DEFAULT_BRUNCH;
-  });
-  const [avis, setAvis] = useState(() => {
-    const savedAvis = localStorage.getItem("avis");
-    return savedAvis ? JSON.parse(savedAvis) : [];
-  });
+  const [workshops, setWorkshops] = useSharedContent("workshops", []);
+  const [hours, setHours] = useSharedContent("openingHours", {});
+  const [menu, setMenu] = useSharedContent("restaurantMenu", DEFAULT_MENU);
+  const [brunch, setBrunch] = useSharedContent(
+    "restaurantBrunch",
+    DEFAULT_BRUNCH,
+  );
+  const [avis, setAvis] = useSharedContent("avis", []);
   const [activeTab, setActiveTab] = useState("ateliers");
 
   function login(e) {
@@ -85,13 +73,11 @@ export default function Admin() {
   function addWorkshop(w) {
     const next = [w, ...workshops];
     setWorkshops(next);
-    localStorage.setItem("workshops", JSON.stringify(next));
   }
 
   function removeWorkshop(id) {
     const next = workshops.filter((w) => w.id !== id);
     setWorkshops(next);
-    localStorage.setItem("workshops", JSON.stringify(next));
   }
 
   if (!authed) {

@@ -18,7 +18,6 @@ export default function MenuEditor({ menu, setMenu, brunch, setBrunch }) {
     const item = { ...newItem, id: Date.now() };
     const next = [...menu, item];
     setMenu(next);
-    localStorage.setItem("restaurantMenu", JSON.stringify(next));
     setNewItem({ name: "", desc: "", price: "" });
   }
 
@@ -26,7 +25,6 @@ export default function MenuEditor({ menu, setMenu, brunch, setBrunch }) {
   function removeMenuItem(id) {
     const next = menu.filter((item) => item.id !== id);
     setMenu(next);
-    localStorage.setItem("restaurantMenu", JSON.stringify(next));
   }
 
   // Modifier un plat
@@ -35,7 +33,6 @@ export default function MenuEditor({ menu, setMenu, brunch, setBrunch }) {
       item.id === id ? { ...item, [field]: value } : item,
     );
     setMenu(next);
-    localStorage.setItem("restaurantMenu", JSON.stringify(next));
   }
 
   // Ajouter un brunch
@@ -49,7 +46,6 @@ export default function MenuEditor({ menu, setMenu, brunch, setBrunch }) {
     };
     const next = [...brunch, item];
     setBrunch(next);
-    localStorage.setItem("restaurantBrunch", JSON.stringify(next));
     setNewBrunch({ name: "", desc: "", price: "", category: "sale" });
   }
 
@@ -57,7 +53,6 @@ export default function MenuEditor({ menu, setMenu, brunch, setBrunch }) {
   function removeBrunchItem(id) {
     const next = brunch.filter((item) => item.id !== id);
     setBrunch(next);
-    localStorage.setItem("restaurantBrunch", JSON.stringify(next));
   }
 
   // Modifier un brunch
@@ -66,7 +61,6 @@ export default function MenuEditor({ menu, setMenu, brunch, setBrunch }) {
       item.id === id ? { ...item, [field]: value } : item,
     );
     setBrunch(next);
-    localStorage.setItem("restaurantBrunch", JSON.stringify(next));
   }
 
   return (
