@@ -1,14 +1,4 @@
-import { useEffect, useState } from "react";
-
-function normalizeReview(item) {
-  return {
-    id: item?.id || `avis-${Date.now()}`,
-    nom: item?.nom || "",
-    texte: item?.texte || "",
-    note: item?.note ? String(item.note) : "5",
-    date: item?.date || "",
-  };
-}
+import { useState } from "react";
 
 export default function ReviewEditor({ avis, setAvis }) {
   const [newReview, setNewReview] = useState({
@@ -18,25 +8,6 @@ export default function ReviewEditor({ avis, setAvis }) {
     date: "",
   });
   const [editingId, setEditingId] = useState(null);
-
-  useEffect(() => {
-    if (avis.length) return;
-
-    let cancelled = false;
-
-    fetch("/avis.json", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : []))
-      .then((data) => {
-        if (cancelled || !Array.isArray(data)) return;
-        const next = data.map(normalizeReview);
-        setAvis(next);
-      })
-      .catch(() => {});
-
-    return () => {
-      cancelled = true;
-    };
-  }, [avis.length, setAvis]);
 
   function persist(next) {
     setAvis(next);
