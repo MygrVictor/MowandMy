@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mowandmy.vercel.app/sitemap.xml
+Sitemap: https://www.mowandmy.fr/sitemap.xml
