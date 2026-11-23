@@ -1,10 +1,16 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import WorkshopForm from "./WorkshopForm";
 import MenuEditor from "./MenuEditor";
 import ReviewEditor from "./ReviewEditor";
 import { DEFAULT_MENU, DEFAULT_BRUNCH } from "../data/defaults";
 import useSharedContent from "../hooks/useSharedContent";
+import {
+  getSession,
+  signIn,
+  signOut,
+  SAVE_ERROR_EVENT,
+} from "../data/contentStore";
 
 function HoursEditor({ hours, setHours }) {
   function updateDay(day, value) {
@@ -45,10 +51,21 @@ function HoursEditor({ hours, setHours }) {
 }
 
 export default function Admin() {
-  const [authed, setAuthed] = useState(
-    () => sessionStorage.getItem("admin-auth") === "true",
-  );
+  const [authed, setAuthed] = useState(() => Boolean(getSession()));
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [loginError, setLoginError] = useState("");
+  const [loggingIn, setLoggingIn] = useState(false);
+  const [saveError, setSaveError] = useState(false);
+
+  useEffect(() => {
+    const onSaveError = () => {
+      setSaveError(true);
+      if (!getSession()) setAuthed(false);
+    };
+    window.addEventListener(SAVE_ERROR_EVENT, onSaveError);
+    return () => window.removeEventListener(SAVE_ERROR_EVENT, onSaveError);
+  }, []);
   const [workshops, setWorkshops] = useSharedContent("workshops", []);
   const [hours, setHours] = useSharedContent("openingHours", {});
   const [menu, setMenu] = useSharedContent("restaurantMenu", DEFAULT_MENU);
@@ -59,15 +76,24 @@ export default function Admin() {
   const [avis, setAvis] = useSharedContent("avis", []);
   const [activeTab, setActiveTab] = useState("ateliers");
 
-  function login(e) {
+  async function login(e) {
     e.preventDefault();
-    // mot de passe simple pour démo — changez en production
-    if (password === "admin") {
-      sessionStorage.setItem("admin-auth", "true");
+    setLoggingIn(true);
+    setLoginError("");
+    const session = await signIn(email.trim(), password).catch(() => null);
+    setLoggingIn(false);
+    if (session) {
+      setPassword("");
+      setSaveError(false);
       setAuthed(true);
     } else {
-      alert("Mot de passe incorrect");
+      setLoginError("Email ou mot de passe incorrect");
     }
+  }
+
+  function logout() {
+    signOut();
+    setAuthed(false);
   }
 
   function addWorkshop(w) {
@@ -90,19 +116,40 @@ export default function Admin() {
           <p className="text-[#6b6b6b] text-sm mb-8">
             Mow & My — Administration
           </p>
+          {saveError && (
+            <p className="text-red-600 text-sm mb-4">
+              Session expirée : reconnectez-vous puis refaites votre dernière
+              modification.
+            </p>
+          )}
           <form onSubmit={login} className="space-y-4">
             <input
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              type="email"
+              autoComplete="username"
+              required
+              placeholder="Email"
+              className="w-full px-4 py-3 border border-gray-200 rounded-lg text-center focus:outline-none focus:border-[#9caa8e] transition"
+            />
+            <input
+              autoComplete="current-password"
+              required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               type="password"
               placeholder="Mot de passe"
               className="w-full px-4 py-3 border border-gray-200 rounded-lg text-center focus:outline-none focus:border-[#9caa8e] transition"
             />
+            {loginError && (
+              <p className="text-red-600 text-sm">{loginError}</p>
+            )}
             <button
               type="submit"
-              className="w-full py-3 bg-[#9caa8e] text-white font-medium rounded-lg hover:bg-[#8a9a7c] transition"
+              disabled={loggingIn}
+              className="w-full py-3 bg-[#9caa8e] text-white font-medium rounded-lg hover:bg-[#8a9a7c] transition disabled:opacity-60"
             >
-              Se connecter
+              {loggingIn ? "Connexion…" : "Se connecter"}
             </button>
           </form>
           <Link
@@ -122,14 +169,30 @@ export default function Admin() {
       <header className="bg-[#c27a45] text-white py-4 px-6">
         <div className="max-w-6xl mx-auto flex justify-between items-center">
           <h1 className="text-xl font-serif">Mow & My — Back-office</h1>
-          <Link
-            to="/home"
-            className="text-white/80 hover:text-white text-sm transition"
-          >
-            ← Retour au site
-          </Link>
+          <div className="flex items-center gap-6">
+            <Link
+              to="/home"
+              className="text-white/80 hover:text-white text-sm transition"
+            >
+              ← Retour au site
+            </Link>
+            <button
+              type="button"
+              onClick={logout}
+              className="text-white/80 hover:text-white text-sm transition"
+            >
+              Se déconnecter
+            </button>
+          </div>
         </div>
       </header>
+
+      {saveError && (
+        <div className="bg-red-50 text-red-700 text-sm text-center py-3 px-6">
+          La dernière modification n'a pas pu être enregistrée en ligne.
+          Vérifiez votre connexion puis réessayez.
+        </div>
+      )}
 
       <main className="max-w-6xl mx-auto px-6 py-10">
         <h2 className="text-[#c27a45] text-2xl font-serif mb-8">
