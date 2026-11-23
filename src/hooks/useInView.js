@@ -6,15 +6,12 @@ export function useInView({
   rootMargin = "0px",
 } = {}) {
   const ref = useRef(null);
-  const [isInView, setIsInView] = useState(false);
+  const [isInView, setIsInView] = useState(
+    () => typeof window === "undefined" || !("IntersectionObserver" in window),
+  );
 
   useEffect(() => {
-    if (!ref.current) return undefined;
-
-    if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
-      setIsInView(true);
-      return undefined;
-    }
+    if (!ref.current || isInView) return undefined;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -29,7 +26,7 @@ export function useInView({
     observer.observe(ref.current);
 
     return () => observer.disconnect();
-  }, [threshold, root, rootMargin]);
+  }, [threshold, root, rootMargin, isInView]);
 
   return { ref, isInView };
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   loadContent,
   loadContentSync,
@@ -7,11 +7,16 @@ import {
 
 export default function useSharedContent(key, fallback) {
   const [value, setValue] = useState(() => loadContentSync(key, fallback));
+  const fallbackRef = useRef(fallback);
+
+  useEffect(() => {
+    fallbackRef.current = fallback;
+  });
 
   useEffect(() => {
     let cancelled = false;
 
-    loadContent(key, fallback).then((next) => {
+    loadContent(key, fallbackRef.current).then((next) => {
       if (!cancelled) setValue(next);
     });
 
