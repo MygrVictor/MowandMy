@@ -151,8 +151,8 @@ export default function Workshops() {
       {/* Hero avec image */}
       <section className="relative h-[56vh] min-h-[460px] overflow-hidden">
         <img
-          src="atelier.png"
-          alt="Ateliers créatifs"
+          src="/atelier.jpg"
+          alt="Atelier créatif chez Mow & My à Pornic"
           loading="lazy"
           className="absolute inset-0 w-full h-full object-cover object-[50%_28%] scale-105"
         />

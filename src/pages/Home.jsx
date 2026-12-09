@@ -38,7 +38,7 @@ export default function Home() {
             <div className="relative h-[500px] rounded-3xl overflow-hidden shadow-2xl">
               <img
                 src="/hero.jpg"
-                alt="Intérieur Mow & My"
+                alt="Salle lumineuse de Mow & My à Pornic"
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
@@ -65,7 +65,7 @@ export default function Home() {
             <div className="relative h-80 md:h-96 rounded-3xl overflow-hidden group">
               <img
                 src="restaurant_2.jpeg"
-                alt="Restaurant"
+                alt="Restaurant healthy Mow & My à Pornic"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
               />
@@ -100,7 +100,7 @@ export default function Home() {
             <div className="md:order-2 relative h-80 md:h-96 rounded-3xl overflow-hidden group">
               <img
                 src="coffee-shop.jpeg"
-                alt="Coffee Shop cosy"
+                alt="Coffee shop cosy Mow & My à Pornic"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
               />
@@ -134,7 +134,7 @@ export default function Home() {
             <div className="relative h-80 md:h-96 rounded-3xl overflow-hidden group">
               <img
                 src="coworking.jpg"
-                alt="Espace Coworking"
+                alt="Espace de coworking calme à Pornic"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
               />
@@ -171,8 +171,8 @@ export default function Home() {
           >
             <div className="md:order-2 relative h-80 md:h-96 rounded-3xl overflow-hidden group">
               <img
-                src="atelier.png"
-                alt="Ateliers créatifs"
+                src="/atelier.jpg"
+                alt="Atelier créatif chez Mow & My à Pornic"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
               />

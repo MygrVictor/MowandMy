@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import "./App.css";
 import PageEffects from "./components/PageEffects";
 
@@ -21,9 +21,10 @@ function Loader() {
   );
 }
 
+/* Le routeur est fourni par main.jsx (navigateur) ou entry-server.jsx (pré-rendu). */
 function App() {
   return (
-    <BrowserRouter>
+    <>
       <PageEffects />
       <Suspense fallback={<Loader />}>
         <Routes>
@@ -38,7 +39,7 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
-    </BrowserRouter>
+    </>
   );
 }
 

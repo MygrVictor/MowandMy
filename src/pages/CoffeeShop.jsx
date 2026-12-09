@@ -36,7 +36,7 @@ export default function CoffeeShop() {
               <div className="absolute bottom-0 right-0 w-[75%] h-[70%] rounded-3xl overflow-hidden shadow-2xl z-10">
                 <img
                   src="calme3.jpg"
-                  alt="Coffee Shop ambiance cosy"
+                  alt="Ambiance cosy du coffee shop Mow & My à Pornic"
                   loading="lazy"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                 />
@@ -47,7 +47,7 @@ export default function CoffeeShop() {
               <div className="absolute top-0 left-0 w-[65%] h-[60%] rounded-3xl overflow-hidden shadow-2xl border-4 border-[#faf8f4] z-20">
                 <img
                   src="coffee-shop.jpeg"
-                  alt="Café latte art"
+                  alt="Café latte art au coffee shop Mow & My"
                   loading="lazy"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                 />
@@ -171,7 +171,7 @@ export default function CoffeeShop() {
             <div className="relative h-80 md:h-[450px] rounded-3xl overflow-hidden shadow-xl">
               <img
                 src="/jeux.jpg"
-                alt="Jeux de société"
+                alt="Jeux de société à disposition au coffee shop"
                 loading="lazy"
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
               />

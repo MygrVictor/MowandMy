@@ -59,7 +59,17 @@ export async function loadContent(key, fallback) {
   return getLocalStorageValue(key, fallback);
 }
 
+/* Contenu injecté dans les pages pré-rendues (window.__MOW_CONTENT__).
+ * Le premier rendu l'utilise tel quel pour correspondre exactement au HTML
+ * pré-rendu ; loadContent() récupère ensuite la version à jour. */
+function getPreloadedStore() {
+  const store = globalThis.__MOW_CONTENT__;
+  return store && typeof store === "object" ? store : null;
+}
+
 export function loadContentSync(key, fallback) {
+  const preloaded = getPreloadedStore();
+  if (preloaded) return preloaded[key] ?? fallback;
   return getLocalStorageValue(key, fallback);
 }
 

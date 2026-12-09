@@ -6,12 +6,17 @@ export function useInView({
   rootMargin = "0px",
 } = {}) {
   const ref = useRef(null);
-  const [isInView, setIsInView] = useState(
-    () => typeof window === "undefined" || !("IntersectionObserver" in window),
-  );
+  // Toujours false au premier rendu, pour que le HTML pré-rendu
+  // et l'hydratation côté navigateur soient identiques.
+  const [isInView, setIsInView] = useState(false);
 
   useEffect(() => {
     if (!ref.current || isInView) return undefined;
+
+    if (!("IntersectionObserver" in window)) {
+      const frame = requestAnimationFrame(() => setIsInView(true));
+      return () => cancelAnimationFrame(frame);
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {

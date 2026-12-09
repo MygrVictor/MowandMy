@@ -85,7 +85,7 @@ export default function Restaurant() {
             <div className="relative h-[500px] rounded-3xl overflow-hidden shadow-2xl">
               <img
                 src="restaurant.jpg"
-                alt="Restaurant Mow & My"
+                alt="Brunch fait maison chez Mow & My à Pornic : tartine avocat, salade, granola et brioche perdue"
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
@@ -110,7 +110,7 @@ export default function Restaurant() {
                   >
                     <img
                       src={src}
-                      alt={`Photo restaurant ${((index % 6) + 1).toString()}`}
+                      alt={`Photo du restaurant Mow & My à Pornic, ${((index % 6) + 1).toString()}`}
                       loading="lazy"
                       className="w-full h-full object-cover"
                     />
