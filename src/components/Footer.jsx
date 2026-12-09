@@ -64,7 +64,17 @@ export default function Footer() {
                 d="M4 6h16M4 12h16M4 18h10"
               />
             </svg>
-            <span>Conception web : HVC agency</span>
+            <span>
+              Conception web :{" "}
+              <a
+                href="https://hvcagency.fr"
+                target="_blank"
+                rel="noopener"
+                className="hover:text-[#BD6525] transition"
+              >
+                HVC Agency
+              </a>
+            </span>
           </span>
           <a
             href="https://www.instagram.com/anaisaup_photographie/"
