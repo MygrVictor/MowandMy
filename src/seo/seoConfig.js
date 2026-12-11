@@ -247,6 +247,8 @@ function buildEvents(workshops = [], today) {
       name: w.title.trim(),
       ...(w.description ? { description: w.description.trim() } : {}),
       startDate: w.date,
+      // Les ateliers se déroulent sur une journée
+      endDate: w.date,
       eventStatus: "https://schema.org/EventScheduled",
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       location: {
@@ -256,6 +258,14 @@ function buildEvents(workshops = [], today) {
       },
       image: [absoluteUrl("/ateliers.jpg")],
       organizer: { "@id": BUSINESS_ID },
+      performer: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+      // Réservation sur la page Ateliers (le prix n'est pas saisi dans l'admin)
+      offers: {
+        "@type": "Offer",
+        url: absoluteUrl("/ateliers"),
+        availability: "https://schema.org/InStock",
+        priceCurrency: "EUR",
+      },
       url: absoluteUrl("/ateliers"),
     }));
 }
